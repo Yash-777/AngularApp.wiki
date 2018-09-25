@@ -68,10 +68,22 @@ npm uninstall -g @angular/cli
 npm install -g @angular/cli@1.2.6
 ```
 To check Angular CLI version.
-```ng
+```npm
+C:\Users\yashwanth.m\AppData\Roaming\npm>ng
 ng version <options...>
   Outputs Angular CLI version.
   aliases: v, --version, -v
   --verbose (Boolean) (Default: false) Adds more details to output logging.
     aliases: --verbose
+
+C:\Users\yashwanth.m\AppData\Roaming\npm>ng -v
+    _                      _                 ____ _     ___
+   / \   _ __   __ _ _   _| | __ _ _ __     / ___| |   |_ _|
+  / △ \ | '_ \ / _` | | | | |/ _` | '__|   | |   | |    | |
+ / ___ \| | | | (_| | |_| | | (_| | |      | |___| |___ | |
+/_/   \_\_| |_|\__, |\__,_|_|\__,_|_|       \____|_____|___|
+               |___/
+@angular/cli: 1.2.6
+node: 6.10.2
+os: win32 x64
 ```
