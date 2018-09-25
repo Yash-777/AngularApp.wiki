@@ -87,3 +87,19 @@ C:\Users\yashwanth.m\AppData\Roaming\npm>ng -v
 node: 6.10.2
 os: win32 x64
 ```
+
+To start angular application
+```cli
+D:\AngularProjects\AngularApp>ng serve
+** NG Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200 **
+Hash: 20733c8833c58923abb3
+Time: 11754ms
+chunk    {0} 0.chunk.js, 0.chunk.js.map 4.22 kB {2} [rendered]
+chunk    {1} polyfills.bundle.js, polyfills.bundle.js.map (polyfills) 195 kB {6} [initial] [rendered]
+chunk    {2} main.bundle.js, main.bundle.js.map (main) 86.9 kB {5} [initial] [rendered]
+chunk    {3} styles.bundle.js, styles.bundle.js.map (styles) 10.5 kB {6} [initial] [rendered]
+chunk    {4} scripts.bundle.js, scripts.bundle.js.map (scripts) 308 kB {6} [initial] [rendered]
+chunk    {5} vendor.bundle.js, vendor.bundle.js.map (vendor) 3.45 MB [initial] [rendered]
+chunk    {6} inline.bundle.js, inline.bundle.js.map (inline) 0 bytes [entry] [rendered]
+webpack: Compiled successfully.
+```
