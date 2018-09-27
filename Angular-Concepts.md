@@ -16,7 +16,17 @@ _Angular Cli it’s powerful tool you can maximize your productivity if you use 
 
  * Angular with [JQuery Library](https://github.com/Yash-777/AngularApp/wiki/Angular-with-JQuery-Library)
    > Global `scripts, styles`  to be included in the build.
+   >
    > `"scripts": [ "../node_modules/jquery/dist/jquery.js" ]`
+
+ * Target where to provide Your services:
+  
+   _angular cli by default doesn't provide your service in any module especially if your app contains multi-modules, so how we can provide our service during creation without add it manually, so simple see example blow_
+
+         // this command will provide  a service in RootModule
+         ng g s [Service Name] --module=Root
+
+    ![](https://cdn-images-1.medium.com/max/1600/1*M62L8oNJ_mNaF1k0m_cxZg.jpeg)
 
 #### TSLint <sup>[GitHub](https://github.com/palantir/tslint), [npm](https://www.npmjs.com/package/tslint)</sup>
 
