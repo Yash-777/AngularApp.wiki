@@ -5,6 +5,95 @@ Cloning into 'AngularApp'...
 warning: You appear to have cloned an empty repository.
 ```
 
+```
+aot compiler
+    js libraries for differnet browser varies, So to we need to write accordingly. So to avoid we go for TS.
+      TypeSafety - Ts while developing Compliletime we can find the function params types, in js we need to check at runtime
+lazyloading
+
+NgModule
+	@NgModule({
+	  imports:      [ BrowserModule, AppRoutingModule ], // NgModule
+	  providers:    [ Logger ],        // Services to access in all parts of the app
+	  declarations: [ AppComponent ],  // The components, directives, and pipes that belong to this NgModule.
+	  // exports:      [ AppRoutingModule ],
+	  bootstrap:    [ AppComponent ]   // bootstrapped entry component
+	  // The main application view, called the root component, which hosts all other app views.
+	})
+	export class AppModule { }
+Routes
+> Feature Modules are created with out any routing, from the *.module.ts export the components.
+ So, that it can accessed in other Modules if it import that *.module.
+> Lazy Loading Feature Modules are created with routing, these are routed as loadChildren as modeule.
+app/LazyFeatur_Modules/moduleName.module#ModuleClassName
+	const routes: Routes = [
+	  {
+		path: 'users',
+		children: [
+		  { path: '', component: UsersComponent },
+		  { path: ':id', component: UserComponent, outlet: 'user-id' }
+		]
+	  },
+	  { path: 'customers', loadChildren: 'app/customers/customers.module#CustomersModule' },
+	  { path: '', redirectTo: '', pathMatch: 'full' }
+	];
+```
+[Directives](https://github.com/Yash-777/AngularSpringProject/wiki/Angular-Errors)
+```
+components
+	@Component({
+	  selector: 'app-root', // This content render in <app-root> element of src/index.html
+	  templateUrl: './app.component.html',
+	  styleUrls: ['./app.component.css']
+	})
+	export class AppComponent {
+	  title = 'Lazy loading feature modules';
+	}
+components communicatons shared data
+      @ViewChild
+      @input
+      @output
+
+form data
+   template-driven
+   reactive
+   
+
+Angular Glossary
+AOT
+Class decorator 
+	@Component
+	@Directive
+	@Pipe
+	@Injectable
+	@NgModule
+Data binding allow apps to display data values to a user and respond to user actions (such as clicks, touches, and keystrokes).	
+	Interpolation. {{ args }} «  <img src="{{heroImageUrl}}" style="height:30px">
+	Property binding.  [property] « <img [src]="heroImageUrl">
+	Event binding. (event) « <button (click)="onSave()">Save</button>
+	Attribute binding.
+	Class binding.
+	Style binding.
+	Two-way data binding with ngModel. <input [(ngModel)]="currentHero.name">
+
+promises, obserables
+
+==============
+
+Promise Funcitons 
+	new Promise((resolve, reject) => {
+
+	}).resolve('Success').then(function(value) {
+	  console.log(value); // "Success"
+	}, function(value) {
+	  // not called
+	});
+
+Callable Functions « Function inside a funciton
+Variable Functions
+
+```
+
 #### Getting Started with [GitHub Desktop](https://help.github.com/desktop/guides/getting-started-with-github-desktop/) <img src="https://desktop.github.com/images/desktop-icon.svg" alt="GitHub Desktop" width="40" height="40">
 
 Extend your GitHub workflow beyond your browser with [GitHub Desktop](https://desktop.github.com/), completely redesigned with Electron. Get a unified cross-platform experience that’s completely open source and ready to customize.
