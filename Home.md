@@ -23,6 +23,33 @@ ng serve | npm start // Serve the application
 >
 > Directive - is a decorator with out View `<h1> Angular {{title | uppercase}} </h1>`
 
+[Directives](https://github.com/Yash-777/AngularSpringProject/wiki/Angular-Errors)
+```
+components
+	@Component({
+	  selector: 'app-root', // This content render in <app-root> element of src/index.html
+	  templateUrl: './app.component.html',
+	  styleUrls: ['./app.component.css']
+	})
+	export class AppComponent {
+	  title = 'Lazy loading feature modules';
+	}
+components communicatons shared data
+  @ViewChild
+  @input
+  @output
+	------------------------------------------------------------------------	
+	@ViewChild("component1") childComp: Component1;
+	@ViewChild("scrolledTill") childCompUsedinHTML: ScrollPositionComponent;
+	
+	<app-scroll-position #childCompUsedinHTML></app-scroll-position>
+	------------------------------------------------------------------------
+	// Input for the component form where it get the data from this class.
+	// Angular automatically updates data-bound properties during change detection.
+	@Input() student: MyStudents; // https://angular.io/api/core/Input
+	
+```
+
 Modules
  * Feature Modules are created with out any routing, from the `*.module.ts` export the components. So, that it can accessed in other Modules if it import that `*.module`.
  * Lazy Loading Feature Modules are created with routing, these are routed as loadChildren as modeule. it’s not included in the global scope of your app Module, loaded only on demand by default. 
