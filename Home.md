@@ -23,6 +23,9 @@ ng serve | npm start // Serve the application
 >
 > Directive - is a decorator with out View `<h1> Angular {{title | uppercase}} </h1>`
 
+[Architecture overview](https://angular.io/guide/architecture)
+![](https://angular.io/generated/images/guide/architecture/overview2.png)
+
 [Directives](https://github.com/Yash-777/AngularSpringProject/wiki/Angular-Errors)
 ```
 components
