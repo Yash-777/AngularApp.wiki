@@ -1,3 +1,75 @@
+Variable Declaration and Initialize.
+```
+Javascript
+	var name = "Yash";
+
+TypeScript
+	var name:string = "Yash"; 
+	var score1:number = 50;
+	// Declare a tuple type    // Initialize it
+	let x: [string, number];   x = ["hello", 10]; // OK
+	let notSure: any = 4;
+
+Angualr:
+	const version: string="22.2.2";
+```
+	
+To see your app in the browser so far, enter the following command in the terminal window:
+```
+ng serve | npm start // Serve the application
+```
+
+> Component - is a directive with view
+>
+> Directive - is a decorator with out View `<h1> Angular {{title | uppercase}} </h1>`
+
+Modules
+ * Feature Modules are created with out any routing, from the `*.module.ts` export the components. So, that it can accessed in other Modules if it import that `*.module`.
+ * Lazy Loading Feature Modules are created with routing, these are routed as loadChildren as modeule. it’s not included in the global scope of your app Module, loaded only on demand by default. 
+```
+const routes: Routes = [
+	{ path: 'user', component: UsersComponent }, // Feature
+	{ path: 'customers', loadChildren: 'app/customers/customers.module#CustomersModule' } // Lazy Loading Feature
+]
+@NgModule({
+	imports: [
+		RouterModule.forRoot(routes), // RouterModule
+		UsersModule                   // Feature Module
+		// Lazy Loading Feature Modules no need of any entery here.
+	],
+	declarations: [ AppComponent ],
+	providers: [ AuthGuardService ],
+	bootstrap: [ AppComponent ]
+})
+```
+> If we need thard party libraries then we need to download them form NPM- Node Package Modules, <br />
+> add them in `.angular-cli.json` « `"scripts": [ "../node_modules/jquery/dist/jquery.js" ]`
+
+`index.html`, `AppComponent`, `app.component.html`.
+```
+<body>
+  <app-root>Loading...</app-root>
+</body>
+
+@Component({
+  selector: 'app-root', // This content render in <app-root> element of src/index.html
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'Lazy loading feature modules';
+}
+
+<nav>
+	<a routerLink="user">UsersComponent</a>
+</nav>
+<div>
+	<router-outlet></router-outlet> // Components view get display here.
+</div>
+```
+
+----
+
 Clone Remote Rrpository to loacl machine.
 ```cmd
 D:\AngularProjects>git clone https://github.com/Yash-777/AngularApp.git
@@ -38,22 +110,8 @@ app/LazyFeatur_Modules/moduleName.module#ModuleClassName
 	  { path: '', redirectTo: '', pathMatch: 'full' }
 	];
 ```
-[Directives](https://github.com/Yash-777/AngularSpringProject/wiki/Angular-Errors)
-```
-components
-	@Component({
-	  selector: 'app-root', // This content render in <app-root> element of src/index.html
-	  templateUrl: './app.component.html',
-	  styleUrls: ['./app.component.css']
-	})
-	export class AppComponent {
-	  title = 'Lazy loading feature modules';
-	}
-components communicatons shared data
-      @ViewChild
-      @input
-      @output
 
+```
 form data
    template-driven
    reactive
