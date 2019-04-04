@@ -1,5 +1,92 @@
 #### Skip Test Files  <sup>angular-cli ~ [issuecomment](https://github.com/angular/angular-cli/issues/1256#issuecomment-479418162)</sup>
 
+#### Directive
+
+Directive is an instruction given to DOM parser, Based on this parser modify the HTML content.
+There are three kinds of directives in Angular:
+
+ * Components—directives with a template.
+ * [Attribute](https://angular.io/guide/attribute-directives) directives—change the appearance or behavior of an element, component, or another directive.
+ * [Structural](https://angular.io/guide/structural-directives) directives—change the DOM layout by adding and removing DOM elements.
+
+A directive class is spelled in UpperCamelCase (**NgIf**). A directive's attribute name is spelled in lowerCamelCase (**ngIf**).
+
+> A component manages a region of HTML in the manner of a native HTML element. Technically it's a directive with a template.
+
+> An attribute directive changes the appearance or behavior of an element, component, or another directive. For example, the built-in NgStyle directive changes several element styles at the same time.
+
+
+Most commonly used attribute directives:
+
+ * NgClass - add and remove a set of CSS classes
+ * NgStyle - add and remove a set of HTML styles
+ * NgModel - two-way data binding to an HTML form element - [(ngModel)]
+ 
+```html
+<div [ngClass]="currentClasses">This div is initially saveable, unchanged, and special</div>
+
+<div [style.font-size]="isSpecial ? 'x-large' : 'smaller'" >
+  This div is x-large or smaller.
+</div>
+```
+> Structural Directives change the structure of the view. Two examples are NgFor and NgIf. Don't forget the asterisk (*) in front of Structural Directives.
+
+Most commonly used structural directives:
+
+ * NgIf - conditionally add or remove an element from the DOM
+ * NgSwitch - a set of directives that switch among alternative views
+ * NgForOf - repeat a template for each item in a list
+
+```html
+<div *ngIf="currentHero">Hello, {{currentHero.name}}</div>
+
+<div *ngFor="let hero of heroes; let i=index">{{i + 1}} - {{hero.name}}</div>
+
+<div [ngSwitch]="currentHero.emotion">
+  <app-happy-hero    *ngSwitchCase="'happy'"    [hero]="currentHero"></app-happy-hero>
+  <app-sad-hero      *ngSwitchCase="'sad'"      [hero]="currentHero"></app-sad-hero>
+  <app-unknown-hero  *ngSwitchDefault           [hero]="currentHero"></app-unknown-hero>
+</div>
+```
+
+---
+
+#### [`@ViewChild`](https://angular.io/api/core/ViewChild) - Template/Local reference variable (Property decorator that configures a view query)
+
+Instead of using 2-Way data binding we can use local reference variable to transfer the data for HTML to TypeScript.
+```
+@ViewChild('localRefVar') propertyClass : ElementRef;
+```
+Make sure to have different names of both variable and local reference. Any Object in the HTML data type we call as **ELEMENT_REF**.
+
+Supported selectors in any class with the `@Component` or `@Directive` decorator.
+<br />
+View queries are set before the ngAfterViewInit callback is called.
+
+> Using @ViewChild to inject a reference to a DOM element <sup>[angular-university.io](https://blog.angular-university.io/angular-viewchild/)</sup>
+
+a template reference variable as a string (e.g. query `<my-component #cmp></my-component>` with `@ViewChild('cmp')`)
+
+Example: [stackblitz](https://stackblitz.com/edit/angular-authgaurd?file=src%2Fapp%2Fapp.component.ts)
+```ts
+@Component({
+  selector: 'app-root',
+  template: `<h2 #title>Choose Brand Colors:</h2>`
+})
+export class AppComponent implements  AfterViewInit {
+  .....
+  
+  @ViewChild('title') title: ElementRef;
+
+  ngAfterViewInit() {
+    console.log('Values on ngAfterViewInit() title:', this.title.nativeElement);
+  }
+}
+```
+As we can see, we are passing the string `'title'` to the `@ViewChild` decorator, which corresponds to the name of the template reference applied to the `h2` tag.
+
+---
+
 #### application
 ```
 ng generate application <name> [options]
